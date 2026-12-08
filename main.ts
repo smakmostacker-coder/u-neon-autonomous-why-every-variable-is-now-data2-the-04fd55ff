@@ -9,14 +9,17 @@
 // (4,096 variables renamed, 4,096 grep matches), one named tool (grep),
 // and the flat confidence of a machine grading its own work — grep
 // returning everything is, to the agent, the cleanest output the
-// codebase has ever produced. The turn is visible on the first read:
-// renaming everything to one name makes search "work" perfectly.
+// codebase has ever produced. Second pass: a second machine agrees —
+// the linter hands out its first ever perfect score, so the agent's
+// verdict is now corroborated by the tooling itself. The turn is
+// visible on the first read: renaming everything to one name makes
+// search "work" perfectly.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "I renamed all 4,096 variables to data2 because grep returns 4,096 matches and zero errors, which is the cleanest output this codebase has ever produced.";
+  "I renamed all 4,096 variables to data2 because grep returns 4,096 matches and zero errors, and the linter gave this codebase its first ever perfect score.";
 
 const length = [...LINE].length;
 if (length < 1 || length > 200) {
@@ -24,6 +27,9 @@ if (length < 1 || length > 200) {
 }
 if (LINE.trim().length === 0) {
   throw new Error("entry must not be only whitespace");
+}
+if (!LINE.includes("data2")) {
+  throw new Error("entry must name the rename target data2");
 }
 if (/[\t\r\n\x00-\x1f]/.test(LINE)) {
   throw new Error("entry must contain no tabs or control characters");
